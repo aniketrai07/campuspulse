@@ -1,0 +1,202 @@
+:root{
+  --bg: #0b0f1a;
+  --card: rgba(255,255,255,0.07);
+  --card2: rgba(255,255,255,0.10);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.65);
+}
+
+*{ font-family: "Poppins", sans-serif; }
+
+body{
+  background: radial-gradient(1200px 500px at 10% 10%, rgba(97, 123, 255, 0.25), transparent 60%),
+              radial-gradient(1000px 500px at 90% 30%, rgba(255, 97, 214, 0.18), transparent 60%),
+              radial-gradient(1000px 500px at 50% 90%, rgba(0, 255, 170, 0.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+.app-wrap{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+  width: 260px;
+  padding: 18px;
+  background: rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.logo{
+  width:46px;
+  height:46px;
+  border-radius: 14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.10);
+  font-size: 20px;
+}
+
+.brand-title{ font-weight: 600; font-size: 18px; }
+.brand-sub{ font-size: 12px; color: var(--muted); }
+
+.nav .nav-link{
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.nav .nav-link:hover{
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+
+.sidebar-footer{
+  position: fixed;
+  bottom: 14px;
+  width: 220px;
+  color: var(--muted);
+}
+
+.content{
+  flex:1;
+}
+
+.topbar{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-title{
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.topbar-pill{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.card.soft{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.card.kpi{
+  background: var(--card2);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+
+.kpi-title{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kpi-value{
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.table{
+  color: var(--text) !important;
+}
+
+.table thead th{
+  color: var(--muted) !important;
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+.table td{
+  border-color: rgba(255,255,255,0.08) !important;
+}
+
+.form-control, .form-select{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.form-control:focus, .form-select:focus{
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: none;
+}
+
+.btn-dark{
+  border-radius: 12px;
+}
+
+/* ===== FORCE WHITE TEXT EVERYWHERE ===== */
+body {
+  color: rgba(255,255,255,0.92);
+}
+
+.card, .nav-link, label, h1,h2,h3,h4,h5,h6 {
+  color: rgba(255,255,255,0.92);
+}
+
+/* Inputs text white */
+.form-control, .form-select, textarea, input[type="time"]{
+  color: rgba(255,255,255,0.92) !important;
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+/* Placeholder text (light) */
+.form-control::placeholder, textarea::placeholder{
+  color: rgba(255,255,255,0.55) !important;
+}
+
+/* Option dropdown (Windows me black bg issue) */
+option{
+  background: #0b0f1a !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+
+/* Table headers slightly muted */
+.table thead th{
+  color: rgba(255,255,255,0.65) !important;
+}
+/* Fix selected text visibility */
+::selection {
+  background: #4c6fff;
+  color: #ffffff;
+}
+
+input::selection,
+textarea::selection {
+  background: #4c6fff;
+  color: #ffffff;
+}
+
+/* Fix autofill background (Chrome issue) */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255,255,255,0.06) inset !important;
+  -webkit-text-fill-color: rgba(255,255,255,0.92) !important;
+}

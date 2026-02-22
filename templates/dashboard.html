@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set title = "Dashboard" %}
+
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Blocks</div><div class="kpi-value">{{ stats.blocks }}</div></div></div></div>
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Classrooms</div><div class="kpi-value">{{ stats.classrooms }}</div></div></div></div>
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Courses</div><div class="kpi-value">{{ stats.courses }}</div></div></div></div>
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Faculty</div><div class="kpi-value">{{ stats.faculty }}</div></div></div></div>
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Students</div><div class="kpi-value">{{ stats.students }}</div></div></div></div>
+  <div class="col-md-2"><div class="card kpi"><div class="card-body"><div class="kpi-title">Sessions</div><div class="kpi-value">{{ stats.sessions }}</div></div></div></div>
+</div>
+
+<div class="row g-3 mt-4">
+  <div class="col-lg-6">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Block Utilization (%)</h5>
+        <canvas id="blockChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Faculty Workload (%)</h5>
+        <canvas id="facultyChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const blockLabels = {{ block_labels | tojson }};
+const blockValues = {{ block_values | tojson }};
+const facLabels = {{ fac_labels | tojson }};
+const facValues = {{ fac_values | tojson }};
+
+new Chart(document.getElementById("blockChart"), {
+    type: "bar",
+    data: {
+        labels: blockLabels,
+        datasets: [{ label: "Util %", data: blockValues }]
+    },
+    options: { scales: { y: { beginAtZero: true, max: 150 } } }
+});
+
+new Chart(document.getElementById("facultyChart"), {
+    type: "bar",
+    data: {
+        labels: facLabels,
+        datasets: [{ label: "Workload %", data: facValues }]
+    },
+    options: { scales: { y: { beginAtZero: true, max: 200 } } }
+});
+</script>
+{% endblock %}
